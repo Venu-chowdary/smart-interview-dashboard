@@ -1,0 +1,129 @@
+:root{
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --text: #0f1724;
+  --muted: #6b7280;
+  --accent: #1f6feb;
+  --accent-2: #00b894;
+  --radius: 12px;
+  --shadow: 0 14px 30px rgba(2,6,23,0.06);
+  --transition: 180ms ease;
+}
+
+/* base */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,Arial;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:90;background:linear-gradient(90deg,var(--accent),#2b9cff);box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+.topbar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;color:white;gap:12px}
+.brand{font-weight:700;font-size:1.05rem;opacity:0.98}
+
+/* hamburger */
+.hamburger{display:none;background:transparent;border:none;color:white;font-size:1.3rem;cursor:pointer;padding:6px}
+
+/* nav */
+.nav-center{display:flex;gap:18px;align-items:center}
+.nav-item{padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700;opacity:0.95;color:rgba(255,255,255,0.95);transition:transform var(--transition),background var(--transition)}
+.nav-item:hover{transform:translateY(-4px);background:rgba(255,255,255,0.06)}
+.nav-item.active{background:rgba(255,255,255,0.12);box-shadow:inset 0 -3px 0 rgba(255,255,255,0.06)}
+
+/* actions */
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{background:transparent;border:none;color:white;font-size:1.1rem;cursor:pointer;padding:6px}
+.primary-btn{background:white;color:var(--accent);border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:700;transition:transform var(--transition)}
+.primary-btn:hover{transform:translateY(-3px)}
+.secondary-btn{background:transparent;border:1px solid rgba(255,255,255,0.18);color:white;padding:8px 10px;border-radius:8px;cursor:pointer}
+.name-input{padding:6px 8px;border-radius:8px;border:none;min-width:140px}
+
+/* layout */
+.container{max-width:1200px;margin:20px auto;padding:12px}
+.section{margin-bottom:24px}
+.lead{color:var(--muted);margin-top:6px}
+
+/* grids */
+.grid-3{display:grid;grid-template-columns:1fr 320px 320px;gap:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+
+/* card */
+.card{background:var(--card);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow);transition:transform var(--transition)}
+.card:hover{transform:translateY(-6px)}
+.small-card{min-height:120px}
+
+/* controls / resources */
+.controls-row{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.resources-grid{display:grid;grid-template-columns:1fr 320px;gap:12px}
+.resource-list h4{margin:0 0 8px 0}
+.resource-item{margin-bottom:10px}
+.resource-item a{font-weight:700;color:var(--accent);text-decoration:none}
+.resource-item a:hover{text-decoration:underline}
+.resource-meta{color:var(--muted);font-size:0.9rem}
+.resource-list input[type="checkbox"]{margin-right:8px}
+
+/* quiz */
+.options-list{list-style:none;padding:0;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.options-list li{padding:12px;border-radius:10px;background:#f5fbff;cursor:pointer;display:flex;gap:8px;align-items:center;transition:transform var(--transition),box-shadow var(--transition)}
+.options-list li:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(37,99,235,0.08)}
+.options-list li.correct{background:#dcfce7}
+.options-list li.wrong{background:#ffe7e6}
+.quiz-controls{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+
+/* notes */
+textarea#notesInput{width:100%;min-height:120px;padding:12px;border-radius:10px;border:1px solid #e6eefc}
+.notes-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.saved-notes .note-item{background:#f6fbff;padding:10px;border-radius:8px;margin-bottom:8px;position:relative}
+.note-remove{position:absolute;right:8px;top:8px;border:none;background:transparent;cursor:pointer}
+.note-meta{font-size:0.85rem;color:var(--muted);margin-top:8px}
+
+/* progress */
+.subject-progress{margin-left:auto;font-weight:700}
+.progress-bar{height:12px;background:#eef6ff;border-radius:8px;overflow:hidden;margin:10px 0}
+.progress-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#00c6ff);width:0;transition:width 600ms ease}
+
+/* time controls */
+.time-controls{display:flex;gap:8px;margin-bottom:8px}
+.time-btn{padding:6px 10px;border-radius:8px;border:1px solid #e6eefc;background:transparent;cursor:pointer}
+.time-btn.active{background:linear-gradient(90deg,var(--accent),#2b9cff);color:white;border:none}
+
+/* footer */
+.footer{text-align:center;color:var(--muted);padding:22px;margin-top:30px}
+
+/* dark mode */
+body.dark{
+  --bg:#071322;
+  --card:#0f1724;
+  --text:#e6eef8;
+  --muted:#9aa6bd;
+  --accent:#4facfe;
+  --accent-2:#2dd4bf;
+  --shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+body.dark .topbar{background:linear-gradient(90deg,var(--accent),#006fbf)}
+body.dark .primary-btn{background:var(--accent);color:white}
+body.dark .secondary-btn{border:1px solid rgba(255,255,255,0.06);color:white}
+body.dark .options-list li{background:#12212b;color:var(--text)}
+body.dark textarea#notesInput{background:#071221;color:var(--text);border-color:#1b2430}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:1fr 1fr}
+  .resources-grid{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .hamburger{display:block}
+}
+@media (max-width:720px){
+  .topbar-inner{flex-direction:column;gap:10px;align-items:stretch}
+  .nav-center{flex-wrap:wrap;justify-content:center}
+  .grid-3{grid-template-columns:1fr}
+  .name-input{width:100%}
+  .resources-grid{grid-template-columns:1fr}
+  .hamburger{display:block}
+  .nav-center{display:none} /* hidden by default on small screens; toggled by JS */
+}
+
+/* small niceties */
+.primary-btn:active, .secondary-btn:active{transform:translateY(0)}

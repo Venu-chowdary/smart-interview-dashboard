@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Interview Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta name="description" content="Placement-ready dashboard: resources, quizzes, notes and progress." />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">🚀 Smart Interview Dashboard</div>
+
+      <!-- hamburger for mobile -->
+      <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">☰</button>
+
+      <nav class="nav-center" role="navigation" aria-label="Main navigation">
+        <a class="nav-item active" data-target="dashboard">Dashboard</a>
+        <a class="nav-item" data-target="resources">Resources</a>
+        <a class="nav-item" data-target="quiz">Quiz</a>
+        <a class="nav-item" data-target="progress">Progress</a>
+        <a class="nav-item" data-target="notes">Notes</a>
+      </nav>
+
+      <div class="top-actions">
+        <button id="themeToggle" aria-label="Toggle theme" class="icon-btn" title="Toggle theme">🌙</button>
+        <input id="nameInput" class="name-input" placeholder="Your name" aria-label="Your name" />
+        <button id="saveName" class="primary-btn">Save</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Dashboard -->
+    <section id="dashboard" class="page section active" aria-labelledby="dashboard-heading">
+      <h1 id="dashboard-heading">Welcome</h1>
+      <p class="lead">Placement-ready study workspace — resources, quizzes, notes and progress in one place.</p>
+
+      <div class="grid-3">
+        <div class="card welcome-card">
+          <h3 id="greeting">Hello!</h3>
+          <p>Use the nav to jump to Resources, take quizzes, save notes and track progress.</p>
+          <div class="quick-links">
+            <button class="secondary-btn quick" data-target="resources">Open Resources</button>
+            <button class="secondary-btn quick" data-target="quiz">Take Quiz</button>
+          </div>
+        </div>
+
+        <div class="card small-card">
+          <h4>Subjects</h4>
+          <ul class="subjects-list" id="subjectsShort"></ul>
+        </div>
+
+        <div class="card small-card">
+          <h4>Today</h4>
+          <p id="todayTask">Complete checklist items or take a quick quiz.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources -->
+    <section id="resources" class="page section" aria-labelledby="resources-heading">
+      <h2 id="resources-heading">Resources</h2>
+      <div class="controls-row">
+        <label for="resourceSubject" class="visually-hidden">Choose subject</label>
+        <select id="resourceSubject" aria-label="Choose resources subject">
+          <option value="dsa">DSA</option>
+          <option value="dbms">DBMS</option>
+          <option value="system">System Design</option>
+          <option value="os">Operating Systems</option>
+          <option value="cn">Computer Networks</option>
+          <option value="behavioral">Behavioral</option>
+        </select>
+        <button id="openAll" class="secondary-btn">Open All Links</button>
+        <div class="subject-progress">Progress: <span id="subjectProgress">0%</span></div>
+      </div>
+
+      <div class="resources-grid">
+        <div id="resourceList" class="resource-list card"></div>
+        <div id="videoChecklist" class="resource-list card"></div>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="page section" aria-labelledby="quiz-heading">
+      <h2 id="quiz-heading">Quiz Center</h2>
+
+      <div class="controls-row">
+        <label for="subjectSelect" class="visually-hidden">Choose quiz subject</label>
+        <select id="subjectSelect" aria-label="Choose quiz subject">
+          <option value="dsa">DSA</option>
+          <option value="dbms">DBMS</option>
+          <option value="system">System Design</option>
+          <option value="os">Operating Systems</option>
+          <option value="cn">Computer Networks</option>
+          <option value="behavioral">Behavioral</option>
+        </select>
+        <button id="startQuiz" class="primary-btn">Start Quiz</button>
+        <div id="quizScoreBox" class="quiz-score" style="display:none">
+          <span id="scoreText">Score: 0 / 0</span>
+          <button id="resetQuiz" class="secondary-btn">Reset</button>
+        </div>
+      </div>
+
+      <div id="quizCard" class="card quiz-card" style="display:none" aria-live="polite">
+        <h3 id="qText">Press Start</h3>
+        <ul id="qOptions" class="options-list" role="list"></ul>
+        <div class="quiz-controls">
+          <button id="prevQ" class="secondary-btn">Prev</button>
+          <button id="nextQ" class="primary-btn">Next</button>
+          <button id="submitQ" class="primary-btn">Submit Round</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section id="progress" class="page section" aria-labelledby="progress-heading">
+      <h2 id="progress-heading">Progress</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>Completion Overview</h4>
+          <canvas id="pieChart" height="220"></canvas>
+          <p class="muted">Completed vs Remaining across all subjects</p>
+        </div>
+
+        <div class="card">
+          <h4>Activity</h4>
+          <div class="time-controls">
+            <button class="time-btn active" data-range="daily">Daily</button>
+            <button class="time-btn" data-range="monthly">Monthly</button>
+            <button class="time-btn" data-range="yearly">Yearly</button>
+          </div>
+          <canvas id="lineChart" height="220"></canvas>
+        </div>
+      </div>
+
+      <h4 style="margin-top:18px">Per-subject progress</h4>
+      <div id="progressCards" class="cards-grid"></div>
+    </section>
+
+    <!-- Notes -->
+    <section id="notes" class="page section" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Notes</h2>
+      <textarea id="notesInput" placeholder="Write your study notes..." aria-label="Study notes"></textarea>
+      <div class="notes-actions">
+        <button id="saveNote" class="primary-btn">Save Note</button>
+        <button id="clearNotes" class="secondary-btn">Clear All</button>
+        <button id="downloadNotes" class="secondary-btn">Download (.txt)</button>
+      </div>
+
+      <div class="saved-notes card" id="savedNotesContainer">
+        <h4>Saved Notes</h4>
+        <div id="savedNotes" class="notes-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><p>Made with ❤️ — Smart Interview Dashboard</p></footer>
+
+  <!-- scripts -->
+<!-- Chart.js must come before app.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
